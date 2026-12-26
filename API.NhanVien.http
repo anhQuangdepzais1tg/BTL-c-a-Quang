@@ -1,0 +1,6 @@
+@API.NhanVien_HostAddress = http://localhost:5167
+
+GET {{API.NhanVien_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

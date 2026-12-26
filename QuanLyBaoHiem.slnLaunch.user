@@ -1,0 +1,27 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "API.Auth\\API.Auth.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "API.Admin\\API.Admin.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "QuanLyBaoHiemGateway\\API.Gateway.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "API.User\\API.User.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "API.NhanVien\\API.NhanVien.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

@@ -98,5 +98,21 @@ namespace QuanLyBaoHiem.DAL
         {
             await _db.SaveChangesAsync();
         }
+
+        // Tìm hồ sơ khách hàng theo mã tài khoản
+        public async Task<KhachHang?> LayTheoMaTaiKhoan(int maTk)
+        {
+            return await _db.KhachHangs
+                .FirstOrDefaultAsync(x =>
+                    x.MaTk == maTk && !x.IsDeleted);
+        }
+
+        // Kiểm tra tài khoản đã có hồ sơ khách hàng chưa
+        public async Task<bool> KiemTraDaCoHoSo(int maTk)
+        {
+            return await _db.KhachHangs.AnyAsync(x =>
+                x.MaTk == maTk && !x.IsDeleted);
+        }
+
     }
-}
+}   

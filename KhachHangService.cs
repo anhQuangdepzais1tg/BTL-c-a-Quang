@@ -133,5 +133,41 @@ namespace QuanLyBaoHiem.BLL
                 dto.NgaySinh.Value > DateOnly.FromDateTime(DateTime.Today))
                 throw new ArgumentException("Ngày sinh không được ở tương lai.");
         }
+
+        // Lấy hồ sơ theo tài khoản
+        public Task<KhachHang?> LayTheoMaTaiKhoan(int maTk)
+        {
+            return _data.LayTheoMaTaiKhoan(maTk);
+        }
+
+        // Tạo hồ sơ cho tài khoản đang đăng nhập
+        public async Task<KhachHang> ThemChoTaiKhoan(
+            KhachHangDto dto, int maTk)
+        {
+            if (await _data.KiemTraDaCoHoSo(maTk))
+                throw new InvalidOperationException(
+                    "Tài khoản đã có hồ sơ khách hàng.");
+
+            // Không lấy MaTk từ DTO do người dùng gửi lên
+            dto.MaTk = maTk;
+
+            return await Them(dto, maTk);
+        }
+
+        // Cập nhật hồ sơ theo tài khoản
+        public async Task<bool> CapNhatTheoTaiKhoan(
+            int maTk, KhachHangDto dto)
+        {
+            var kh = await _data.LayTheoMaTaiKhoan(maTk);
+
+            if (kh == null)
+                return false;
+
+            // Không cho phép thay đổi tài khoản liên kết
+            dto.MaTk = maTk;
+
+            return await CapNhat(kh.MaKh, dto, maTk);
+        }
+
     }
 }

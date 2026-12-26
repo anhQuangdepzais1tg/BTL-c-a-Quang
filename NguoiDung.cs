@@ -1,4 +1,4 @@
-﻿
+
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
@@ -22,6 +22,24 @@ namespace QuanLyBaoHiem.BLL
         {
             _data = data;
             _config = config;
+        }
+
+        // Admin xem tất cả, Nhân viên chỉ xem Khách hàng
+        public async Task<List<NguoiDungDanhSachDto>> LayDanhSach(
+            bool chiLayKhachHang = false)
+        {
+            var taiKhoans = await _data.LayDanhSachTaiKhoan(
+                chiLayKhachHang);
+
+            return taiKhoans.Select(tk => new NguoiDungDanhSachDto
+            {
+                MaTk = tk.MaTk,
+                TenDangNhap = tk.TenDangNhap,
+                Email = tk.Email,
+                Quyen = tk.MaQuyenNavigation?.TenQuyen ?? "Chưa phân quyền",
+                KichHoat = tk.KichHoat,
+                NgayTao = tk.NgayTao
+            }).ToList();
         }
 
         // Đăng ký tài khoản
